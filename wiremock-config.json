@@ -1,0 +1,230 @@
+{
+  "mappings": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/events"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "success": true,
+          "events": [
+            {
+              "id": 1,
+              "title": "SAMAY",
+              "subtitle": "RAINA",
+              "location": "BANGALORE",
+              "time": "2h 20m",
+              "rating": 9.1,
+              "price": 399,
+              "type": "STAND-UP",
+              "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&h=500&q=80",
+              "tags": ["Comedy", "Open Mic", "Theater"],
+              "gradientColors": ["#FF6B6B", "#4ECDC4"],
+              "description": "Stand-up comedy show by Samay Raina",
+              "date": "2024-02-15",
+              "venue": "Bangalore Convention Center",
+              "capacity": 500,
+              "sold": 350
+            },
+            {
+              "id": 2,
+              "title": "ZAKIR",
+              "subtitle": "KHAN",
+              "location": "MUMBAI",
+              "time": "3h 45m",
+              "rating": 8.8,
+              "price": 1500,
+              "type": "FESTIVAL",
+              "image": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Zakir_khan_2.jpg",
+              "tags": ["Music", "Festival", "Live"],
+              "gradientColors": ["#667eea", "#764ba2"],
+              "description": "Music festival featuring Zakir Khan",
+              "date": "2024-02-20",
+              "venue": "Mumbai Arena",
+              "capacity": 1000,
+              "sold": 750
+            },
+            {
+              "id": 3,
+              "title": "BISWA",
+              "subtitle": "KALYAN",
+              "location": "DELHI",
+              "time": "2h 30m",
+              "rating": 9.3,
+              "price": 799,
+              "type": "CONCERT",
+              "image": "https://m.media-amazon.com/images/S/pv-target-images/344ceeb650782215379688296cbace66710f125167e7ea40e59fdbcd7840646e.jpg",
+              "tags": ["Comedy", "Concert", "Live"],
+              "gradientColors": ["#f093fb", "#f5576c"],
+              "description": "Comedy concert by Biswa Kalyan",
+              "date": "2024-02-25",
+              "venue": "Delhi Stadium",
+              "capacity": 800,
+              "sold": 600
+            },
+            {
+              "id": 4,
+              "title": "ARJUN",
+              "subtitle": "KAPOOR",
+              "location": "PUNE",
+              "time": "2h 15m",
+              "rating": 8.5,
+              "price": 1200,
+              "type": "CONCERT",
+              "image": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=500&fit=crop&crop=face",
+              "tags": ["Bollywood", "Music", "Live"],
+              "gradientColors": ["#ff9a9e", "#fecfef"],
+              "description": "Bollywood music concert by Arjun Kapoor",
+              "date": "2024-03-01",
+              "venue": "Pune Sports Complex",
+              "capacity": 1200,
+              "sold": 900
+            },
+            {
+              "id": 5,
+              "title": "PRIYANKA",
+              "subtitle": "CHOPRA",
+              "location": "HYDERABAD",
+              "time": "1h 45m",
+              "rating": 9.0,
+              "price": 2000,
+              "type": "FESTIVAL",
+              "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=500&fit=crop&crop=face",
+              "tags": ["Celebrity", "Festival", "Entertainment"],
+              "gradientColors": ["#a8edea", "#fed6e3"],
+              "description": "Celebrity festival featuring Priyanka Chopra",
+              "date": "2024-03-05",
+              "venue": "Hyderabad Convention Center",
+              "capacity": 2000,
+              "sold": 1800
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/events",
+        "queryParameters": {
+          "category": {
+            "matches": ".*"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "success": true,
+          "events": [
+            {
+              "id": 1,
+              "title": "SAMAY",
+              "subtitle": "RAINA",
+              "location": "BANGALORE",
+              "time": "2h 20m",
+              "rating": 9.1,
+              "price": 399,
+              "type": "STAND-UP",
+              "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&h=500&q=80",
+              "tags": ["Comedy", "Open Mic", "Theater"],
+              "gradientColors": ["#FF6B6B", "#4ECDC4"],
+              "description": "Stand-up comedy show by Samay Raina",
+              "date": "2024-02-15",
+              "venue": "Bangalore Convention Center",
+              "capacity": 500,
+              "sold": 350
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/events/search"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "success": true,
+          "events": [
+            {
+              "id": 1,
+              "title": "SAMAY",
+              "subtitle": "RAINA",
+              "location": "BANGALORE",
+              "time": "2h 20m",
+              "rating": 9.1,
+              "price": 399,
+              "type": "STAND-UP",
+              "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&h=500&q=80",
+              "tags": ["Comedy", "Open Mic", "Theater"],
+              "gradientColors": ["#FF6B6B", "#4ECDC4"],
+              "description": "Stand-up comedy show by Samay Raina",
+              "date": "2024-02-15",
+              "venue": "Bangalore Convention Center",
+              "capacity": 500,
+              "sold": 350
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/categories"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "success": true,
+          "categories": [
+            { "id": 1, "name": "CONCERTS", "icon": "🎵", "count": 12 },
+            { "id": 2, "name": "OPEN MIC", "icon": "🎤", "count": 8 },
+            { "id": 3, "name": "FESTIVALS", "icon": "🎪", "count": 5 },
+            { "id": 4, "name": "MOVIES", "icon": "🎬", "count": 15 }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/cities"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "success": true,
+          "cities": [
+            { "id": 1, "name": "Bangalore", "code": "BLR", "eventCount": 25 },
+            { "id": 2, "name": "Mumbai", "code": "MUM", "eventCount": 30 },
+            { "id": 3, "name": "Delhi", "code": "DEL", "eventCount": 20 },
+            { "id": 4, "name": "Chennai", "code": "CHN", "eventCount": 15 },
+            { "id": 5, "name": "Pune", "code": "PUN", "eventCount": 18 },
+            { "id": 6, "name": "Hyderabad", "code": "HYD", "eventCount": 22 }
+          ]
+        }
+      }
+    }
+  ]
+}
