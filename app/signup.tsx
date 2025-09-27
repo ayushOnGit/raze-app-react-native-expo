@@ -2,7 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { sendOTP, verifyOTP } from '../services/authService';
+import { sendOTP, verifyOTP } from '../services/twilioAuthService';
 
 export default function SignupScreen() {
   const router = useRouter();

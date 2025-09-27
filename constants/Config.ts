@@ -9,8 +9,7 @@
 
 
 export const OTP_CONFIG = {
-    baseUrl: 'http://10.0.2.2:8000/api', // Android emulator
-    // iOS/web: 'http://localhost:8000/api'
+    baseUrl: 'https://api.cirkle.live/api', // Hosted backend
   
     sendPath: null,            // not used (Firebase sends OTP client-side)
     verifyPath: '/otp/verify_firebase',

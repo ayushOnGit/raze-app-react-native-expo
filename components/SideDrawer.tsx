@@ -21,7 +21,18 @@ const { width: screenWidth } = Dimensions.get('window');
 
 export default function SideDrawer({ isVisible, onClose }: SideDrawerProps) {
   const router = useRouter();
-  const { user, signOut } = useAuth();
+  
+  // Safe auth check - handle case where AuthProvider isn't ready
+  let user = null;
+  let signOut = () => {};
+  
+  try {
+    const authContext = useAuth();
+    user = authContext.user;
+    signOut = authContext.signOut;
+  } catch (error) {
+    console.warn('AuthContext not available yet:', error);
+  }
 
   const handleNavigation = (path: string) => {
     onClose();

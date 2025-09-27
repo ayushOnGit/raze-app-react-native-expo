@@ -1,56 +1,93 @@
-import { getApp, initializeApp } from 'firebase/app';
-import { getAuth, PhoneAuthProvider } from 'firebase/auth';
+import { initializeApp, getApps, FirebaseApp } from 'firebase/app';
+import { getAuth, initializeAuth, getReactNativePersistence, Auth } from 'firebase/auth';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Platform } from 'react-native';
 
-// Your Firebase configuration object
+// Firebase configuration
+// TODO: Replace with your Firebase project configuration
 const firebaseConfig = {
   apiKey: "AIzaSyDED3S_uKt8kR4Ao9rWZJTCPIqQhGNj4lA",
   authDomain: "cirkle-mobile-application.firebaseapp.com",
   projectId: "cirkle-mobile-application",
   storageBucket: "cirkle-mobile-application.firebasestorage.app",
   messagingSenderId: "303520679148",
-  appId: "1:303520679148:web:1cdd02e4fceb8e3e33d1c9",
-  measurementId: "G-RDKNKMLNGR"
+  appId: "1:303520679148:web:70ff637008da7f1533d1c9",
+  measurementId: "G-G1P3Z9BK3S"
 };
 
-// Initialize Firebase only if it hasn't been initialized already
-let app;
+// Initialize Firebase
+let app: FirebaseApp;
+let auth: Auth;
+
 try {
-  app = initializeApp(firebaseConfig);
-} catch (error: any) {
-  if (error.code === 'app/duplicate-app') {
-    // If Firebase is already initialized, get the existing app
-    app = getApp();
+  // Check if any Firebase apps are already initialized
+  if (getApps().length === 0) {
+    console.log('🔥 Initializing Firebase app...');
+    app = initializeApp(firebaseConfig);
   } else {
-    throw error;
+    console.log('🔥 Using existing Firebase app...');
+    app = getApps()[0];
   }
+
+  // Initialize Firebase Auth with persistence for React Native
+  if (Platform.OS === 'web') {
+    // For web, use regular getAuth
+    auth = getAuth(app);
+  } else {
+    // For mobile platforms, initialize with AsyncStorage persistence
+    try {
+      auth = initializeAuth(app, {
+        persistence: getReactNativePersistence(AsyncStorage),
+      });
+    } catch (error: any) {
+      // If auth is already initialized, just get the existing instance
+      if (error.code === 'auth/already-initialized') {
+        auth = getAuth(app);
+      } else {
+        throw error;
+      }
+    }
+  }
+
+  console.log('✅ Firebase initialized successfully');
+  console.log('📱 Platform:', Platform.OS);
+  console.log('🔑 Project ID:', firebaseConfig.projectId);
+
+} catch (error) {
+  console.error('❌ Firebase initialization error:', error);
+  throw error;
 }
 
-// Initialize Firebase Authentication
-// Note: The warning about AsyncStorage is informational in Firebase v12
-// Firebase will still work correctly, but auth state may not persist between app restarts
-// This is a known limitation in React Native Firebase v12
-export const auth = getAuth(app);
-
-// Create Phone Auth Provider
-export const phoneProvider = new PhoneAuthProvider(auth);
-
-// Export the app instance
+// Export the auth instance
+export { auth };
 export default app;
 
-// Check if phone auth is supported in current environment
-export const isPhoneAuthSupported = () => {
-  try {
-    // For React Native/mobile environments, phone auth should be supported
-    // We'll check if we're in a React Native environment
-    if (typeof navigator !== 'undefined' && navigator.userAgent) {
-      // We're in a web environment
-      return false;
-    }
-    // We're in a React Native/mobile environment
-    return true;
-  } catch (error) {
-    console.warn('Phone authentication check failed:', error);
-    // Default to true for mobile environments
-    return true;
-  }
-}; 
+/**
+ * 🔥 FIREBASE SETUP INSTRUCTIONS
+ * 
+ * To complete the Firebase setup:
+ * 
+ * 1. **Get your Firebase configuration:**
+ *    - Go to Firebase Console (https://console.firebase.google.com)
+ *    - Select your project
+ *    - Go to Project Settings > General > Your apps
+ *    - Copy the Firebase SDK configuration
+ *    - Replace the firebaseConfig object above
+ * 
+ * 2. **Enable Phone Authentication:**
+ *    - In Firebase Console, go to Authentication > Sign-in method
+ *    - Enable "Phone" provider
+ *    - Add your phone number for testing (optional)
+ * 
+ * 3. **Configure for Expo:**
+ *    - No additional native configuration needed for Expo managed workflow
+ *    - For bare React Native, you'd need to configure iOS/Android separately
+ * 
+ * 4. **Environment Variables (Optional):**
+ *    - You can move sensitive config to environment variables
+ *    - Use Expo Constants for environment-specific configs
+ * 
+ * 5. **reCAPTCHA Configuration (Web only):**
+ *    - For web platform, reCAPTCHA will be automatically handled
+ *    - For testing, you can add test phone numbers in Firebase Console
+ */

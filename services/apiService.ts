@@ -1,8 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // API base URL - change this to your backend URL
-const API_BASE_URL = 'http://10.0.2.2:5000/api'; // Android emulator
-// const API_BASE_URL = 'http://localhost:5000/api'; // iOS simulator/web
+const API_BASE_URL = 'https://api.cirkle.live/api';
 
 // Common headers for API requests
 const getHeaders = async (includeAuth = false) => {
